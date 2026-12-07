@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+from tkinter import messagebox
 import random
 import json
 
@@ -57,7 +58,7 @@ def mood_selection(root):
         if current_palette:
             save_palette(current_palette)
 
-            tk.messagebox.showinfo(
+            messagebox.showinfo(
                 "MoodPalette",
                 "Your palette has been saved!"
             )
