@@ -66,7 +66,10 @@ def mood_selection(root):
 
     mood_label.pack(pady=20)
 
-    moods = ["Happy", "Calm", "Sad", "Dreamy", "Mysterious", "Energetic"]
+    moods = [
+        "Happy", "Calm", "Sad", "Dreamy", "Mysterious", "Energetic",
+        "Anger", "Disgust", "Scared", "Surprised"
+    ]
 
     mood_dropdown = ttk.Combobox(
         root,
