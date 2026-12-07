@@ -5,12 +5,30 @@ import random
 import json
 
 mood_colors = {
-    "Happy": ["#FFD166", "#FF9F1C", "#EF476F", "#F4A261", "#F9DC5C"],
-    "Calm": ["#A8DADC", "#457B9D", "#B7C9A8", "#D8E2DC", "#CAD2C5"],
-    "Sad": ["#3D5A80", "#5C677D", "#7D8597", "#9AA5B1", "#ADB5BD"],
-    "Dreamy": ["#CDB4DB", "#FFC8DD", "#BDE0FE", "#A2D2FF", "#FDE2E4"],
-    "Mysterious": ["#240046", "#3C096C", "#5A189A", "#7B2CBF", "#10002B"],
-    "Energetic": ["#FF006E", "#FB5607", "#FFBE0B", "#8338EC", "#3A86FF"]
+"Happy": [
+        "#FFD166", "#FF9F1C", "#EF476F", "#F4A261", "#F9DC5C",
+        "#FFB703", "#FB8500", "#E76F51", "#FCA311", "#FFC857"
+    ],
+    "Calm": [
+        "#A8DADC", "#457B9D", "#B7C9A8", "#D8E2DC", "#CAD2C5",
+        "#84A59D", "#B5C9C3", "#A3B18A", "#CCD5AE", "#9DB4C0"
+    ],
+    "Sad": [
+        "#3D5A80", "#5C677D", "#7D8597", "#9AA5B1", "#ADB5BD",
+        "#495867", "#577590", "#6C757D", "#8D99AE", "#778DA9"
+    ],
+    "Dreamy": [
+        "#CDB4DB", "#FFC8DD", "#BDE0FE", "#A2D2FF", "#FDE2E4",
+        "#E0BBE4", "#D5AAFF", "#C8B6FF", "#B8C0FF", "#F1C0E8"
+    ],
+    "Mysterious": [
+        "#240046", "#3C096C", "#5A189A", "#7B2CBF", "#10002B",
+        "#3D0066", "#4A148C", "#6A0572", "#2D1E2F", "#512B81"
+    ],
+    "Energetic": [
+        "#FF006E", "#FB5607", "#FFBE0B", "#8338EC", "#3A86FF",
+        "#F72585", "#FF5400", "#FF9E00", "#7209B7", "#4895EF"
+    ]
 }
 
 def main_application_window():
