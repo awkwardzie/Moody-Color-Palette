@@ -24,4 +24,13 @@ def mood_selection(root):
 
     moods = ["Happy", "Calm", "Sad", "Dreamy", "Mysterious", "Energetic"]
 
+    mood_dropdown = ttk.Combobox(
+        root,
+        values=moods,
+        state="readonly",
+        width=25
+    )
+    mood_dropdown.set("Select a mood")
+    mood_dropdown.pack(pady=10)
+
 main_application_window()
