@@ -68,7 +68,12 @@ def generate_palette(mood):
     return palette
 
 def display_palette(root, palette):
+    for widget in root.winfo_children():
+        if getattr(widget, "palette_widget", False):
+            widget.destroy()
+    
     palette_frame = tk.Frame(root, bg="#202020")
+    palette_frame.palette_widget = True
     palette_frame.pack(pady=30)
 
     for color in palette:
