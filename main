@@ -42,12 +42,25 @@ def mood_selection(root):
     mood_dropdown.set("Select a mood")
     mood_dropdown.pack(pady=10)
 
+    current_palette = []
+
     def generate_button():
+        nonlocal current_palette
+        
         selected_mood = mood_dropdown.get()
 
         if selected_mood in mood_colors:
-            palette = generate_palette(selected_mood)
-            display_palette(root, palette)
+            current_palette = generate_palette(selected_mood)
+            display_palette(root, current_palette)
+    
+    def save_button():
+        if current_palette:
+            save_palette(current_palette)
+
+            tk.messagebox.showinfo(
+                "MoodPalette",
+                "Your palette has been saved!"
+            )
 
     generate_btn = tk.Button(
     root,
