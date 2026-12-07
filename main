@@ -8,6 +8,18 @@ def main_application_window():
     root.title("MoodPalette")
     root.geometry("1100x650")
     root.configure(bg="#202020")
+    mood_selection(root)
     root.mainloop()
+
+def mood_selection(root):
+    mood_label = tk.Label(
+        root,
+        text="Choose Your Mood",
+        font=("Arial", 18, "bold"),
+        fg="white",
+        bg="#202020"
+)
+
+    mood_label.pack(pady=20)
 
 main_application_window()
