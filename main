@@ -71,14 +71,22 @@ def mood_selection(root):
         "Anger", "Disgust", "Scared", "Surprised"
     ]
 
-    mood_dropdown = ttk.Combobox(
+    mood_listbox = tk.Listbox(
         root,
-        values=moods,
-        state="readonly",
-        width=25
+        selectmode=tk.MULTIPLE,
+        height=6,
+        width=25,
+        bg="#303030",
+        fg="white",
+        selectbackground="#6A5ACD",
+        font=("Arial", 11),
+        exportselection=False
     )
-    mood_dropdown.set("Select a mood")
-    mood_dropdown.pack(pady=10)
+
+    for mood in moods:
+        mood_listbox.insert(tk.END, mood)
+
+    mood_listbox.pack(pady=10)
 
     current_palette = []
 
