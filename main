@@ -253,6 +253,17 @@ def display_palette(root, palette):
         )
         color_code.pack(pady=10)
 
+        rgb_value = hex_to_rgb(color)
+
+        rgb_code = tk.Label(
+            color_frame,
+            text=f"RGB{rgb_value}",
+            font=("Arial", 10),
+            fg="#BBBBBB",
+            bg="#202020"
+        )
+        rgb_code.pack(pady=5)
+
 def save_palette(palette):
     try:
         with open("palettes.json", "r") as file:
