@@ -42,6 +42,13 @@ def mood_selection(root):
     mood_dropdown.set("Select a mood")
     mood_dropdown.pack(pady=10)
 
+    def generate_button():
+        selected_mood = mood_dropdown.get()
+
+        if selected_mood in mood_colors:
+            palette = generate_palette(selected_mood)
+            display_palette(root, palette)
+
 def generate_palette(mood):
     colors = mood_colors[mood]
     palette = random.sample(colors,5)
