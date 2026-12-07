@@ -105,6 +105,9 @@ def save_palette(palette):
         saved_palettes = []
 
     saved_palettes.append(palette)
+
+    with open("palettes.json", "w") as file:
+        json.dump(saved_palettes, file, indent=4)
                         
 
 main_application_window()
