@@ -179,14 +179,40 @@ def generate_palette(moods):
     colors = list(set(colors))
     anchor_color = random.choice(colors)
     
-    similar_colors = sorted(
-        colors,
-        key=lambda color: compare_colors(anchor_color, color)
-    )
+    palette = []
 
-    palette = [anchor_color]
-    remaining_colors = similar_colors[1:10]
-    palette.extend(random.sample(remaining_colors, 4))
+    for mood in moods:
+        available_colors = [
+            color for color in mood_colors[mood]
+            if color not in palette
+        ]
+
+        if available_colors:
+            closest_color = min(
+                available_colors,
+                key=lambda color: compare_colors(anchor_color, color)
+            )
+
+            palette.append(closest_color)
+
+    while len(palette) < 5:
+        remaining_colors = [
+            color for color in colors
+            if color not in palette
+        ]
+
+        if not remaining_colors:
+            break
+
+        next_color = min(
+            remaining_colors,
+            key=lambda color: sum(
+                compare_colors(color, existing_color)
+                for existing_color in palette
+            ) / len(palette)
+        )
+
+        palette.append(next_color)
 
     return palette
 
