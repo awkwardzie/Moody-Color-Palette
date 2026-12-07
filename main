@@ -44,7 +44,12 @@ def mood_selection(root):
 
 def generate_pallete(mood):
     colors = mood_colors[mood]
-    palette = random.sample(colors.5)
+    palette = random.sample(colors,5)
     return palette
+
+def display_pallete(root, palette):
+    palette_frame = tk.Frame(root, bg="#202020")
+    palette_frame.pack(pady=30)
+                        
 
 main_application_window()
