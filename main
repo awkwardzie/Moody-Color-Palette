@@ -49,6 +49,19 @@ def mood_selection(root):
             palette = generate_palette(selected_mood)
             display_palette(root, palette)
 
+    generate_btn = tk.Button(
+    root,
+    text="Generate Palette",
+    command=generate_button,
+    font=("Arial", 12),
+    fg="white",
+    bg="#404040",
+    activebackground="#555555",
+    activeforeground="white"
+    )
+
+    generate_btn.pack(pady=20)
+
 def generate_palette(mood):
     colors = mood_colors[mood]
     palette = random.sample(colors,5)
