@@ -93,7 +93,7 @@ def mood_selection(root):
     def generate_button():
         nonlocal current_palette
         
-        selected_mood = [
+        selected_moods = [
             mood_listbox.get(index)
             for index in mood_listbox.curselection()
         ]
@@ -142,9 +142,11 @@ def mood_selection(root):
     
     save_btn.pack(pady=10)
 
-def generate_palette(mood):
-    colors = mood_colors[mood]
-    palette = random.sample(colors,5)
+def generate_palette(moods):
+    colors = []
+    for mood in moods:
+        colors.extend(mood_colors[mood])
+    palette = random.sample(list(set(colors)),5)
     return palette
 
 def display_palette(root, palette):
