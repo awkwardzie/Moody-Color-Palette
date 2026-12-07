@@ -144,9 +144,22 @@ def mood_selection(root):
 
 def generate_palette(moods):
     colors = []
+
     for mood in moods:
         colors.extend(mood_colors[mood])
-    palette = random.sample(list(set(colors)),5)
+
+    colors = list(set(colors))
+    anchor_color = random.choice(colors)
+    
+    similar_colors = sorted(
+        colors,
+        key=lambda color: compare_colors(anchor_color, color)
+    )
+
+    palette = [anchor_color]
+    remaining_colors = similar_colors[1:10]
+    palette.extend(random.sample(remaining_colors, 4))
+    
     return palette
 
 def display_palette(root, palette):
