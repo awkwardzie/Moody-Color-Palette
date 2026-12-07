@@ -33,4 +33,9 @@ def mood_selection(root):
     mood_dropdown.set("Select a mood")
     mood_dropdown.pack(pady=10)
 
+def generate_pallete(mood):
+    colors = mood_colors[mood]
+    palette = random.sample(colors.5)
+    return palette
+
 main_application_window()
