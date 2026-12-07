@@ -96,6 +96,15 @@ def display_palette(root, palette):
             bg="#202020"
         )
         color_code.pack(pady=10)
+
+def save_palette(palette):
+    try:
+        with open("palettes.json", "r") as file:
+            saved_palettes = json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        saved_palettes = []
+
+    saved_palettes.append(palette)
                         
 
 main_application_window()
