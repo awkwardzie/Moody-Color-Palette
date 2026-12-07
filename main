@@ -3,6 +3,7 @@ from tkinter import ttk
 from tkinter import messagebox
 import random
 import json
+import colorsys
 
 mood_colors = {
     "Happy": [
@@ -159,7 +160,7 @@ def generate_palette(moods):
     palette = [anchor_color]
     remaining_colors = similar_colors[1:10]
     palette.extend(random.sample(remaining_colors, 4))
-    
+
     return palette
 
 def display_palette(root, palette):
