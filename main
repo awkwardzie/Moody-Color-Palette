@@ -3,6 +3,15 @@ from tkinter import ttk
 import random
 import json
 
+mood_colors = {
+    "Happy": ["#FFD166", "#FF9F1C", "#EF476F", "#F4A261", "#F9DC5C"],
+    "Calm": ["#A8DADC", "#457B9D", "#B7C9A8", "#D8E2DC", "#CAD2C5"],
+    "Sad": ["#3D5A80", "#5C677D", "#7D8597", "#9AA5B1", "#ADB5BD"],
+    "Dreamy": ["#CDB4DB", "#FFC8DD", "#BDE0FE", "#A2D2FF", "#FDE2E4"],
+    "Mysterious": ["#240046", "#3C096C", "#5A189A", "#7B2CBF", "#10002B"],
+    "Energetic": ["#FF006E", "#FB5607", "#FFBE0B", "#8338EC", "#3A86FF"]
+}
+
 def main_application_window():
     root = tk.Tk()
     root.title("MoodPalette")
