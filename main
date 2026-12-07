@@ -99,14 +99,21 @@ def mood_selection(root):
             for index in mood_listbox.curselection()
         ]
 
-        if selected_moods:
-            current_palette = generate_palette(selected_moods)
-            display_palette(root, current_palette)
-        else:
+        if not selected_moods:
             messagebox.showwarning(
                 "MoodPalette",
                 "Please select at least one mood!"
             )
+            return
+        if len(selected_moods) > 5:
+            messagebox.showwarning(
+                "MoodPalette",
+                "Please select no more than five moods!"
+            )
+            return
+
+        current_palette = generate_palette(selected_moods)
+        display_palette(root, current_palette)
     
     def save_button():
         if current_palette:
