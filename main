@@ -93,11 +93,19 @@ def mood_selection(root):
     def generate_button():
         nonlocal current_palette
         
-        selected_mood = mood_dropdown.get()
+        selected_mood = [
+            mood_listbox.get(index)
+            for index in mood_listbox.curselection()
+        ]
 
-        if selected_mood in mood_colors:
-            current_palette = generate_palette(selected_mood)
+        if selected_moods:
+            current_palette = generate_palette(selected_moods)
             display_palette(root, current_palette)
+        else:
+            messagebox.showwarning(
+                "MoodPalette",
+                "Please select at least one mood!"
+            )
     
     def save_button():
         if current_palette:
